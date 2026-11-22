@@ -201,7 +201,23 @@
             <p><strong>Requester:</strong> <span id="detail-requester"></span></p>
             <p><strong>Email:</strong> <span id="detail-email"></span></p>
             <p><strong>Category:</strong> <span id="detail-category"></span></p>
-            <p><strong>Priority:</strong> <span id="detail-priority"></span></p>
+            <div class="ticket-priority-control">
+                <label for="detail-priority">
+                    <strong>Priority:</strong>
+                </label>
+
+                <select id="detail-priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="button" id="save-priority-button" disabled>
+                    Save Priority
+                </button>
+
+                <p id="priority-message" role="status"></p>
+            </div>
             <p><strong>Status:</strong> <span id="detail-status"></span></p>
             <p><strong>Date Submitted:</strong> <span id="detail-date"></span></p>
 

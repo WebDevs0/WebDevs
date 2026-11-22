@@ -514,3 +514,60 @@ button.summary-card:focus-visible {
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 }
+
+.ticket-priority-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#detail-priority {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#save-priority-button {
+    background-color: #1e4038;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#save-priority-button:hover:not(:disabled) {
+    background-color: #2d574b;
+}
+
+
+#save-priority-button:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+#detail-priority:focus-visible,
+#save-priority-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+#priority-message {
+    width: 100%;
+    font-size: 13px;
+    margin: 0;
+}
+
+#priority-message:empty {
+    display: none;
+}

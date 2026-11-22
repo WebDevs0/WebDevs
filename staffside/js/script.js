@@ -7,23 +7,24 @@ console.log("ResolveIT JavaScript is connected!");
 // Wait until the HTML page is fully loaded
 
 document.addEventListener("DOMContentLoaded", function () {
-const sidebarLinks = document.querySelectorAll(".sidebar-nav .nav-link");
+    const sidebarLinks = document.querySelectorAll(".sidebar-nav .nav-link");
 
-function updateActiveNavigation() {
-    const currentSection = window.location.hash || "#dashboard";
+    function updateActiveNavigation() {
+        const currentSection = window.location.hash || "#dashboard";
 
-    sidebarLinks.forEach(function (link) {
-        const isActive = link.getAttribute("href") === currentSection;
+        sidebarLinks.forEach(function (link) {
+            const isActive = link.getAttribute("href") === currentSection;
 
-        link.classList.toggle("active", isActive);
-
-        if (isActive) {
-            link.setAttribute("aria-current", "location");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-    });
+            if (isActive) {
+                link.classList.add("active");
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.classList.remove("active");
+                link.removeAttribute("aria-current");
+            }
+      });
 }
+
 
 window.addEventListener("hashchange", updateActiveNavigation);
 updateActiveNavigation();
@@ -131,7 +132,7 @@ function renderTickets(tickets) {
         detailsButton.textContent = "View Details";
 
         detailsButton.addEventListener("click", function() {
-            showTicketDetials(ticket);
+            showTicketDetails(ticket);
         });
 
         actionCell.appendChild(detailsButton);
@@ -144,7 +145,10 @@ function renderTickets(tickets) {
 }
 
 // Sprint 3 - display complete ticket information
-function showTicketDetials(ticket) {
+let selectedTicket = null;
+
+function showTicketDetails(ticket) {
+    selectedTicket = ticket;
     const categoryNames = {
         account: "Account Access",
         network: "Wi-Fi Connection",
@@ -168,7 +172,8 @@ function showTicketDetials(ticket) {
     document.getElementById("detail-title").textContent = ticket.title || "Untitled Ticket";
     document.getElementById("detail-requester").textContent = ticket.requester_name || "Unknown";
     document.getElementById("detail-category").textContent = categoryNames[ticket.category] || ticket.category || "Other";
-    document.getElementById("detail-priority").textContent = ticket.priority || "Not specified";
+    document.getElementById("detail-priority").value = ticket.priority || "";
+    document.getElementById("priority-message").textContent = "";
     document.getElementById("detail-status").textContent = statusNames[ticket.status] || ticket.status || "Unknown";
     document.getElementById("detail-email").textContent = ticket.requester_email || "Unknown";
     document.getElementById("detail-date").textContent = ticket.created_at ? new Date(ticket.created_at).toLocaleDateString() : "Unknown";
@@ -178,6 +183,26 @@ function showTicketDetials(ticket) {
 // Close ticket details popup
 document.getElementById("close-ticket-details").addEventListener("click", function() {
     document.getElementById("ticket-details-dialog").close();
+});
+
+const prioritySelect = document.getElementById("detail-priority");
+const priorityMessage = document.getElementById("priority-message");
+
+prioritySelect.addEventListener("change", function () {
+    if (!selectedTicket) {
+        return;
+    }
+
+    if (prioritySelect.value !== selectedTicket.priority) {
+        priorityMessage.textContent =
+             "Priority changed. Saving is not available yet.";
+        
+        priorityMessage.style.color = "#b45309";
+
+    } else {
+        priorityMessage.textContent = "";
+    }
+
 });
     // Get the search bar and filter dropdowns
     const searchInput = document.getElementById("ticket-search");
