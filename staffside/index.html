@@ -44,30 +44,29 @@
         <!-- Ticket summary Cards -->
         <section class="ticket-summary" aria-label="Ticket summary">
 
-            <div class="summary-card">
+            <button type="button" class="summary-card" data-status="Open">
                 <h3>Open Tickets</h3>
                 <p class="ticket-count" id="open-count">24</p>
                 <span>Awaiting attention</span>
-            </div>
+            </button>
 
-            <div class="summary-card">
+            <button type="button" class="summary-card" data-status="Assigned">
                 <h3>Assigned Tickets</h3>
                 <p class="ticket-count" id="assigned-count">12</p>
                 <span>Assigned to staff</span>
-            </div>
+            </button>
 
-            <div class="summary-card">
-                <h3>In progress</h3>
+            <button type="button" class="summary-card" data-status="In Progress">
+                <h3>In Progress</h3>
                 <p class="ticket-count" id="progress-count">8</p>
                 <span>Currently being worked on</span>
-            </div>
+            </button>
 
-            <div class="summary-card">
-                <h3>Resolved Tickets</h3>
+            <button type="button" class="summary-card" data-status="Resolved">
+                <h3>Resolved Ticket</h3>
                 <p class="ticket-count" id="resolved-count">36</p>
                 <span>Successfully resolved</span>
-            </div>
-
+            </button>
         </section>
         <!-- Staff Ticket Queue -->
 
@@ -111,7 +110,7 @@
                     <option value="Wi-Fi Connection">Wi-Fi Connection</option>
                     <option value="Account Access">Account Access</option>
                     <option value="Software Issue">Software Issue</option>
-                    <option value="Hardware Problem">Hardware Problem</option>
+                    <option value="Hardware Issue">Hardware Issue</option>
                     <option value="Email Support">Email Support</option>
                 </select>
             </div>
@@ -128,6 +127,7 @@
                             <th scope="col">Priority</th>
                             <th scope="col">Status</th>
                             <th scope="col">Date Submitted</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     
@@ -183,6 +183,49 @@
            
         </main>
     </div>
+
+    <!-- Ticket Details Popup -->
+    <dialog id="ticket-details-dialog" aria-labelledby="ticket-details-heading">
+        <div class="ticket-details-content">
+            <div class="ticket-details-header">
+                <h2 id="ticket-details-heading">Ticket Details</h2>
+                <button type="button" id="close-ticket-details" aria-label="Close ticket details">
+                    &times;
+
+                </button>
+            </div>
+
+            <h3 id="detail-title"></h3>
+
+            <p><strong>Ticket ID:</strong> <span id="detail-id"></span></p>
+            <p><strong>Requester:</strong> <span id="detail-requester"></span></p>
+            <p><strong>Email:</strong> <span id="detail-email"></span></p>
+            <p><strong>Category:</strong> <span id="detail-category"></span></p>
+            <div class="ticket-priority-control">
+                <label for="detail-priority">
+                    <strong>Priority:</strong>
+                </label>
+
+                <select id="detail-priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="button" id="save-priority-button" disabled>
+                    Save Priority
+                </button>
+
+                <p id="priority-message" role="status"></p>
+            </div>
+            <p><strong>Status:</strong> <span id="detail-status"></span></p>
+            <p><strong>Date Submitted:</strong> <span id="detail-date"></span></p>
+
+            <h4>Issue Description</h4>
+            <p id="detail-description"></p>
+
+        </div>
+    </dialog>
 
     <script src="js/script.js"></script>
 </body>
