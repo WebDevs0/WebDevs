@@ -7,6 +7,27 @@ console.log("ResolveIT JavaScript is connected!");
 // Wait until the HTML page is fully loaded
 
 document.addEventListener("DOMContentLoaded", function () {
+    const sidebarLinks = document.querySelectorAll(".sidebar-nav .nav-link");
+
+    function updateActiveNavigation() {
+        const currentSection = window.location.hash || "#dashboard";
+
+        sidebarLinks.forEach(function (link) {
+            const isActive = link.getAttribute("href") === currentSection;
+
+            if (isActive) {
+                link.classList.add("active");
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.classList.remove("active");
+                link.removeAttribute("aria-current");
+            }
+      });
+}
+
+
+window.addEventListener("hashchange", updateActiveNavigation);
+updateActiveNavigation();
 //Sprint 2 - Backend API configuration //
 const API_URL = "http://localhost:5001/api/tickets";
 
@@ -101,17 +122,117 @@ function renderTickets(tickets) {
                
             row.appendChild(cell);
         });
+
+        // Adds a button to view the complete ticket
+        const actionCell = document.createElement("td");
+        const detailsButton = document.createElement("button");
+
+        detailsButton.type = "button";
+        detailsButton.className = "view-details-button";
+        detailsButton.textContent = "View Details";
+
+        detailsButton.addEventListener("click", function() {
+            showTicketDetails(ticket);
+        });
+
+        actionCell.appendChild(detailsButton);
+        row.appendChild(actionCell);
         rows.appendChild(row);
     });
     // Replace a sample of tickets only after new rows are prepared //
     tableBody.replaceChildren(rows);
 
 }
+
+// Sprint 3 - display complete ticket information
+let selectedTicket = null;
+
+function showTicketDetails(ticket) {
+    selectedTicket = ticket;
+    const categoryNames = {
+        account: "Account Access",
+        network: "Wi-Fi Connection",
+        hardware: "Hardware Issue",
+        software: "Software Issue",
+        email: "Email Issue",
+        other: "Other"
+    };
+
+    const statusNames = {
+        open: "Open",
+        assigned: "Assigned",
+        in_progress: "In Progress",
+        resolved: "Resolved",
+        closed: "Closed"
+    };
+
+    const ticketId = `TKT-${String(ticket.id).padStart(3, "0")}`;
+
+    document.getElementById("detail-id").textContent = ticketId;
+    document.getElementById("detail-title").textContent = ticket.title || "Untitled Ticket";
+    document.getElementById("detail-requester").textContent = ticket.requester_name || "Unknown";
+    document.getElementById("detail-category").textContent = categoryNames[ticket.category] || ticket.category || "Other";
+    document.getElementById("detail-priority").value = ticket.priority || "";
+    document.getElementById("priority-message").textContent = "";
+    document.getElementById("detail-status").textContent = statusNames[ticket.status] || ticket.status || "Unknown";
+    document.getElementById("detail-email").textContent = ticket.requester_email || "Unknown";
+    document.getElementById("detail-date").textContent = ticket.created_at ? new Date(ticket.created_at).toLocaleDateString() : "Unknown";
+    document.getElementById("detail-description").textContent = ticket.description || "No description provided.";
+    document.getElementById("ticket-details-dialog").showModal();
+}
+// Close ticket details popup
+document.getElementById("close-ticket-details").addEventListener("click", function() {
+    document.getElementById("ticket-details-dialog").close();
+});
+
+const prioritySelect = document.getElementById("detail-priority");
+const priorityMessage = document.getElementById("priority-message");
+
+prioritySelect.addEventListener("change", function () {
+    if (!selectedTicket) {
+        return;
+    }
+
+    if (prioritySelect.value !== selectedTicket.priority) {
+        priorityMessage.textContent =
+             "Priority changed. Saving is not available yet.";
+        
+        priorityMessage.style.color = "#b45309";
+
+    } else {
+        priorityMessage.textContent = "";
+    }
+
+});
     // Get the search bar and filter dropdowns
     const searchInput = document.getElementById("ticket-search");
     const statusFilter = document.getElementById("status-filter");
     const priorityFilter = document.getElementById("priority-filter");
     const categoryFilter = document.getElementById("category-filter");
+
+    const summaryCards = document.querySelectorAll(".ticket-summary .summary-card");
+
+    summaryCards.forEach(function (card) {
+        card.addEventListener("click", function() {
+            const selectedStatus = card.dataset.status;
+
+            statusFilter.value = selectedStatus;
+
+            searchInput.value = "";
+            priorityFilter.value = "all";
+            categoryFilter.value = "all";
+
+            filterTickets();
+
+            window.location.hash = "#tickets";
+            updateActiveNavigation();
+
+            document.getElementById("tickets").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
 
     // Get all ticket rows from the table
     function getTicketRows() {
@@ -125,6 +246,7 @@ function renderTickets(tickets) {
         const selectedStatus = statusFilter.value;
         const selectedPriority = priorityFilter.value;
         const selectedCategory = categoryFilter.value;
+
 
         getTicketRows().forEach(function (row) {
 
